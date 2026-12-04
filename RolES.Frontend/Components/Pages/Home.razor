@@ -1,7 +1,43 @@
 ﻿@page "/"
+@using RolES.Frontend.Components.Shared
+@using RolES.Frontend.Modelos
+@inject HttpClient Http
 
 <PageTitle>Home</PageTitle>
+<section class="d-flex flex-column align-items-center justify-content-center h-100">
+    <div id="carrosselDestaque" class="carousel slide mb-4">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="https://placehold.co/1680x720.png" class="d-block w-100" alt="Imagem de teste" >
+            </div>
+        </div>
+    </div>
+    
+    <h1 class="fw-bold mp-4" >Festival Mundo Asiático</h1>
+    <p>Praça Encontro das Águas - Parque Jacaraípe, Serra</p>
+</section>
 
-<h1>Hello, world!</h1>
+<section id="secaoEventos" class="min-vh-100 p-2 bg-danger">
+    
+    <h2 id="tituloSecaoEventos" class="">Eventos Gerais</h2>
+    
+    <div id="colunaEventos" class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-3">
+        @foreach (var evento in _eventos)
+        {
+            <div class="col">
+                <Card Titulo="@evento.Titulo" Local="@evento.Logradouro" />    
+                  
+            </div>
+        }
+    </div>
+</section>
 
-Welcome to your new app.
+@code{
+    private List<EventoDto>? _eventos = [];
+
+    protected async override Task OnInitializedAsync()
+    {
+      _eventos = await Http.GetFromJsonAsync<List<EventoDto>>("/eventos");
+    }
+
+}
